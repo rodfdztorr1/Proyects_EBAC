@@ -116,11 +116,17 @@ img {
 
     &__card {
         @include card-style;
+        cursor: pointer;
     }
 
     &__image {
         @include image-responsive(200px);
         margin-bottom: 15px;
+        transition: transform  0.3s ease;
+    }
+    
+    &__image:hover {
+        transform: scale(1.1);
     }
 
     &__name {
