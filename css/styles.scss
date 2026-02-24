@@ -64,6 +64,9 @@ img {
     @include flex-center(space-between);
     padding: 20px 50px;
     background-color: $color-dark;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 
     &__icon {
         width: 50px;
