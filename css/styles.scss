@@ -1,0 +1,245 @@
+$font-main: "Lexend", Arial, Helvetica, sans-serif;
+
+$color-text: #535353;
+$color-dark: #333;
+$color-white: #fff;
+
+$shadow-cart: -19px -1px 22px -15px rgba(0,0,0,0.75);
+
+%section-width {
+    width: 100%;
+}
+
+%box-sizing {
+    box-sizing: border-box;
+}
+
+@mixin flex-center($justify: center, $align: center) {
+    display: flex;
+    justify-content: $justify;
+    align-items: $align;
+}
+
+@mixin responsive-grid($min) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax($min, 1fr));
+}
+
+@mixin card-style {
+    cursor: pointer;
+    text-align: center;
+}
+
+@mixin image-responsive($size) {
+    width: $size;
+}
+
+@mixin dark-mode {
+    @media (prefers-color-scheme: dark) {
+        @content;
+    }
+}
+
+body {
+    @extend %section-width;
+    font-size: 15px;
+    font-weight: 300;
+    color: $color-text;
+    font-family: $font-main;
+    margin: 0;
+
+    @include dark-mode {
+        background-color: #121212;
+        color: $color-white;
+    }
+}
+
+img {
+    width: 100px;
+}
+
+.header {
+    @extend %section-width;
+    @extend %box-sizing;
+    @include flex-center(space-between);
+    padding: 20px 50px;
+    background-color: $color-dark;
+
+    &__icon {
+        width: 50px;
+        cursor: pointer;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    &__logo {
+        width: 100px;
+    }
+
+    @include dark-mode {
+        background-color: #111;
+    }
+}
+
+.banner {
+    @extend %section-width;
+    padding: 80px 0;
+    text-align: center;
+    background-image: url(../img/banner.jpeg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position-y: 40%;
+    color: $color-white;
+
+    &__title {
+        font-weight: 600;
+        font-size: 30px;
+        margin: 10px;
+    }
+
+    &__text {
+        margin: 0 auto;
+        font-size: 25px;
+    }
+}
+
+.products {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    @include responsive-grid(250px);
+
+    &__card {
+        @include card-style;
+    }
+
+    &__image {
+        @include image-responsive(200px);
+        margin-bottom: 15px;
+    }
+
+    &__name {
+        font-size: 15px;
+        margin: 5px;
+        font-weight: 500;
+    }
+
+    &__price {
+        font-size: 15px;
+    }
+
+    @include dark-mode {
+        color: $color-white;
+    }
+}
+
+.cart {
+    width: 500px;
+    background-color: $color-white;
+    padding: 25px;
+    position: fixed;
+    right: -50%;
+    top: 100px;
+    box-shadow: $shadow-cart;
+
+    &__title {
+        text-align: center;
+        font-size: 20px;
+        padding: 25px 0;
+    }
+
+    &__item {
+        border-bottom: 1px solid $color-dark;
+        @include flex-center(space-between);
+        padding: 15px 0;
+    }
+
+    &__image {
+        width: 60px;
+    }
+
+    &__price {
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    &__delete {
+        width: 20px;
+        cursor: pointer;
+
+        img {
+            width: 100%;
+        }
+    }
+
+    @include dark-mode {
+        background-color: #1a1a1a;
+        color: $color-white;
+
+        &__item {
+            border-bottom: 1px solid $color-white;
+        }
+    }
+}
+
+
+
+@media (max-width: 768px) {
+    .header {
+        padding: 10px;
+    }
+
+    .products {
+        @include responsive-grid(200px);
+
+        &__image {
+            width: 150px;
+        }
+    }
+
+    .cart {
+        width: 400px;
+        top: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .banner {
+        padding: 30px 0;
+
+        &__title {
+            font-size: 18px;
+        }
+
+        &__text {
+            font-size: 16px;
+        }
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+        padding: 10px;
+
+        &__image {
+            width: 100%;
+            max-width: 200px;
+        }
+    }
+
+    .cart {
+        width: 100%;
+        box-shadow: none;
+
+        &__item {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &__image {
+            width: 100px;
+        }
+    }
+}
+
