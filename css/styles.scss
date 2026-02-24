@@ -243,3 +243,8 @@ img {
     }
 }
 
+@media (prefers-color-scheme: dark) {
+    .products_price {
+        color: #4caf50;
+    }
+}
